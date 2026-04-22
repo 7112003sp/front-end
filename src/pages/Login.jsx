@@ -8,16 +8,23 @@ export default function Login() {
 
   const handleLogin = async () => {
     try {
-      const res = await axios.post("/api/auth/login", {
-        email,
-        password
-      });
+      const res = await axios.post(
+        "https://project-k97q.onrender.com/api/auth/login",
+        {
+          email,
+          password
+        }
+      );
 
       localStorage.setItem("token", res.data.token);
       window.location.href = "/dashboard";
 
     } catch (err) {
-      alert(err.response?.data || "Login failed");
+      alert(
+        typeof err.response?.data === "string"
+          ? err.response.data
+          : JSON.stringify(err.response?.data)
+      );
     }
   };
 
